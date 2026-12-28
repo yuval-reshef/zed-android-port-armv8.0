@@ -147,7 +147,8 @@ This is an in-place upgrade over [previous] — same signing cert, your existing
 ### Verification
 
 * APK SHA-256: `<sha>`
-* Signing cert SHA-256: `25:68:A2:A3:81:2D:8B:C3:A4:E8:E7:56:68:5C:5C:F7:25:40:EA:A2:94:37:F4:C1:25:8A:0C:81:73:BF:AB:4E`
+* Signing cert SHA-256 (Original Zdroid): `25:68:A2:A3:81:2D:8B:C3:A4:E8:E7:56:68:5C:5C:F7:25:40:EA:A2:94:37:F4:C1:25:8A:0C:81:73:BF:AB:4E`
+* Signing cert SHA-256 (Original ARMv8.0 fork): `C9:72:C0:4E:06:DE:FB:46:B7:B2:7F:CF:74:01:E6:7B:9A:33:54:6B:D6:BB:BD:20:D0:C3:AE:F2:F3:27:FC:CB`
 * Built from commit `<short SHA>`
 * Rootfs image: `ubuntu-base-26.04.1-base-arm64.tar.gz` (bundled; name and SHA-256 in `crates/zdroid_runtime/rootfs-image.properties`)
 ```
