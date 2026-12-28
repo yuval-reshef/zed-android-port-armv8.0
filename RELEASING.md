@@ -108,10 +108,10 @@ Copy the APK to a versioned name and write notes to a temp file. macOS sweeps `/
 ```sh
 mkdir -p /tmp/zdroid-release-build
 cp crates/gpui_android/examples/zed_android/android/app/build/outputs/apk/release/app-release.apk \
-   "/tmp/zdroid-release-build/Zdroid-${VERSION#v}.apk"
+   "/tmp/zdroid-release-build/Zdroid-${VERSION#v}-ARMv8.0.apk"
 
 # verify, copy these into the notes
-shasum -a 256 "/tmp/zdroid-release-build/Zdroid-${VERSION#v}.apk"
+shasum -a 256 "/tmp/zdroid-release-build/Zdroid-${VERSION#v}-ARMv8.0.apk"
 git rev-parse HEAD
 ```
 
@@ -128,27 +128,25 @@ Release notes style — patch-notes form, terse:
 Template (replace the bracketed bits):
 
 ```markdown
+This is an ARMv8.0 fork of Zdroid spesifically for older devices that don't support ARMv8.2.
+If your device supports ARMv8.2, download the official build from the [Zdroid repo](https://github.com/Dylanmurzello/zed-android-port).
+
 ### Install
 
-Download `Zdroid-X.Y.Z.apk` below and open it on your Android device. Allow "install from unknown sources" when prompted, then tap the Zdroid icon.
+Download `Zdroid-X.Y.Z-ARMv8.0.apk` below and open it on your Android device. Allow "install from unknown sources" when prompted, then tap the Zdroid icon.
 
-For dev iteration: `adb install -r Zdroid-X.Y.Z.apk`.
+For dev iteration: `adb install -r Zdroid-X.Y.Z-ARMv8.0.apk`.
 
 This is an in-place upgrade over [previous] — same signing cert, your existing data dir is preserved.
 
-### Fixes
+### Changes
 
-* [terse bullet, lead with the user-visible change, then the why]
-
-### Caveats
-
-* [carry over relevant items from the previous release]
+See [Zdroid-X.Y.Z Release](https://github.com/Dylanmurzello/zed-android-port/releases/tag/vX.Y.Z).
 
 ### Verification
 
 * APK SHA-256: `<sha>`
-* Signing cert SHA-256 (Original Zdroid): `25:68:A2:A3:81:2D:8B:C3:A4:E8:E7:56:68:5C:5C:F7:25:40:EA:A2:94:37:F4:C1:25:8A:0C:81:73:BF:AB:4E`
-* Signing cert SHA-256 (Original ARMv8.0 fork): `C9:72:C0:4E:06:DE:FB:46:B7:B2:7F:CF:74:01:E6:7B:9A:33:54:6B:D6:BB:BD:20:D0:C3:AE:F2:F3:27:FC:CB`
+* Signing cert SHA-256 (Only for this ARMv8.0 fork): `C9:72:C0:4E:06:DE:FB:46:B7:B2:7F:CF:74:01:E6:7B:9A:33:54:6B:D6:BB:BD:20:D0:C3:AE:F2:F3:27:FC:CB`
 * Built from commit `<short SHA>`
 * Rootfs image: `ubuntu-base-26.04.1-base-arm64.tar.gz` (bundled; name and SHA-256 in `crates/zdroid_runtime/rootfs-image.properties`)
 ```
@@ -157,11 +155,11 @@ This is an in-place upgrade over [previous] — same signing cert, your existing
 
 ```sh
 gh release create "$VERSION" \
-  --repo Dylanmurzello/zed-android-port \
-  --title "Zdroid ${VERSION#v}" \
+  --repo yuval-reshef/zed-android-port-armv8.0 \
+  --title "Zdroid ${VERSION#v} ARMv8.0" \
   --notes-file /tmp/zdroid-release-build/release-notes.md \
   --latest \
-  "/tmp/zdroid-release-build/Zdroid-${VERSION#v}.apk"
+  "/tmp/zdroid-release-build/Zdroid-${VERSION#v}-ARMv8.0.apk"
 ```
 
 `--latest` is intentional — every new release should be the latest entry on the public page. Nothing is hosted besides the APK.
@@ -169,7 +167,7 @@ gh release create "$VERSION" \
 ### 8. Verify the public release works for anonymous users
 
 ```sh
-URL="https://github.com/Dylanmurzello/zed-android-port/releases/download/${VERSION}/Zdroid-${VERSION#v}.apk"
+URL="https://github.com/Dylanmurzello/zed-android-port/releases/download/${VERSION}/Zdroid-${VERSION#v}-ARMv8.0.apk"
 curl -sIL -A "Mozilla/5.0" "$URL" | grep -E "^HTTP|^content-length"
 ```
 
